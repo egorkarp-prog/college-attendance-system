@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель | Финансово-экономический колледж РИНХ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(-45deg, #003366, #004c99, #0073e6, #003366);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            font-family: "Segoe UI", sans-serif;
+            color: #fff;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        header img:hover {
+            transform: scale(1.05);
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-nav {
+            margin: 10px;
+            background-color: #ffffff;
+            color: #003366;
+            font-weight: 500;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background-color: #0073e6;
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            margin-top: 2rem;
+            width: 80%;
+            max-width: 700px;
+        }
+
+        .panel h4 {
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.25);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="d-flex align-items-center gap-2">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="РИНХ">
+        <h5 class="m-0">Финансово-экономический колледж РИНХ</h5>
+    </div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-light">Выйти</a>
+</header>
+
+<main>
+    <h1>Добро пожаловать, {{ user.full_name }}!</h1>
+    <p>Ваша роль: <strong>{{ user.role }}</strong></p>
+
+    <div>
+        <a href="{{ url_for('dashboard.students_list') }}" class="btn btn-nav">📋 Студенты</a>
+        <a href="{{ url_for('dashboard.groups_list') }}" class="btn btn-nav">🏫 Группы</a>
+        <a href="{{ url_for('dashboard.absences_list') }}" class="btn btn-nav">📆 Пропуски</a>
+        <a href="{{ url_for('dashboard.settings') }}" class="btn btn-nav">⚙️ Настройки</a>
+    </div>
+
+    {% if user.role == 'admin' %}
+    <div class="panel mt-4">
+        <h4>👑 Панель администратора</h4>
+        <p>Администратор может подтверждать кураторов и управлять системой.</p>
+        <a href="{{ url_for('dashboard.confirm_curators') }}" class="btn btn-warning mt-2">✅ Подтвердить кураторов</a>
+       <a href="{{ url_for('dashboard.group_analytics') }}" class="btn btn-light mt-2">📊 Аналитика системы</a>
+    </div>
+    {% elif user.role == 'curator' %}
+    <div class="panel mt-4">
+        <h4>📘 Панель куратора</h4>
+        <p>Куратор может подтверждать старост и просматривать статистику своих групп.</p>
+        <a href="{{ url_for('dashboard.confirm_leaders') }}" class="btn btn-success mt-2">✅ Подтвердить старост</a>
+        <a href="{{ url_for('dashboard.group_analytics') }}" class="btn btn-info mt-2">📈 Аналитика групп</a>
+    </div>
+    {% endif %}
+    {% if user.role == 'admin' %}
+    <a href="{{ url_for('dashboard.admin_dashboard') }}" class="btn btn-nav">🧩 Панель администратора</a>
+    <a href="{{ url_for('dashboard.student_analytics') }}" class="btn btn-info w-100 mb-2">
+  📊 Аналитика по студенту
+</a>
+
+{% endif %}
+
+</main>
+
+<footer>
+    © 2025 Финансово-экономический колледж РИНХ | Все права защищены
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

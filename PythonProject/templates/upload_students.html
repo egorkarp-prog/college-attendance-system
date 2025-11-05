@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📥 Импорт студентов | Финансово-экономический колледж РИНХ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(-45deg, #003366, #004c99, #0073e6, #003366);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            font-family: "Segoe UI", sans-serif;
+            color: #fff;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        header img:hover {
+            transform: scale(1.05);
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 650px;
+        }
+
+        .panel h3 {
+            color: #ffcc00;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        select, input[type="file"] {
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .btn-main {
+            background-color: #ffffff;
+            color: #003366;
+            font-weight: 500;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-main:hover {
+            background-color: #0073e6;
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.25);
+            font-size: 0.9rem;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="d-flex align-items-center gap-2">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="РИНХ">
+        <h5 class="m-0">Финансово-экономический колледж РИНХ</h5>
+    </div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-light">🚪 Выйти</a>
+</header>
+
+<main>
+    <div class="panel">
+        <h3>📤 Загрузка студентов списком</h3>
+
+        <form action="{{ url_for('dashboard.upload_students') }}" method="post" enctype="multipart/form-data">
+            <div class="mb-3 text-start">
+                <label for="group_id" class="form-label">Выберите группу:</label>
+                <select class="form-select" id="group_id" name="group_id" required>
+                    <option value="">-- Выберите группу --</option>
+                    {% for g in groups %}
+                        <option value="{{ g.id }}">{{ g.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label for="file" class="form-label">Файл со студентами (CSV или Excel):</label>
+                <input type="file" class="form-control" id="file" name="file" accept=".csv,.xlsx" required>
+                <div class="form-text text-light text-opacity-75">
+                    Пример CSV: одна колонка — “ФИО студента”<br>
+                    Пример Excel (.xlsx): аналогично.
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn btn-main px-4">📥 Загрузить</button>
+                <a href="{{ url_for('dashboard.students_list') }}" class="btn btn-secondary px-4">⬅ Назад</a>
+            </div>
+        </form>
+
+        <div class="mt-4">
+            <h6 class="text-center text-warning">📄 Пример CSV:</h6>
+            <pre>Иванов Иван Иванович
+Петров Пётр Петрович
+Сидорова Анна Сергеевна</pre>
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2025 Финансово-экономический колледж РИНХ | Все права защищены
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

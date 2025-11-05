@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>📥 Импорт студентов | Финансово-экономический колледж РИНХ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-primary bg-opacity-75 text-white">
+
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+  <div class="container d-flex justify-content-between">
+    <span class="navbar-brand mb-0 h1">📘 Импорт студентов</span>
+    <div>
+      <a href="{{ url_for('dashboard.admin_dashboard') }}" class="btn btn-outline-light btn-sm">⬅ Панель администратора</a>
+      <a href="{{ url_for('auth.logout') }}" class="btn btn-danger btn-sm">🚪 Выйти</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="card shadow-lg mx-auto border-0" style="max-width: 700px; border-radius: 1rem;">
+    <div class="card-body text-dark">
+      <h3 class="card-title text-center mb-3">📥 Импорт студентов из Excel</h3>
+      <p class="text-muted text-center">
+        Загрузите файл формата <strong>.xlsx</strong> с данными студентов.<br>
+        <small>Формат: <code>ФИО | Группа</code></small>
+      </p>
+
+      <form action="{{ url_for('dashboard.import_students') }}" method="post" enctype="multipart/form-data">
+        <div class="mb-4">
+          <label for="file" class="form-label fw-bold">Выберите Excel-файл:</label>
+          <input type="file" class="form-control" id="file" name="file" accept=".xlsx" required>
+        </div>
+
+        <div class="d-flex justify-content-center">
+          <button type="submit" class="btn btn-success px-4 py-2">
+            🚀 Импортировать
+          </button>
+        </div>
+      </form>
+
+      {% if message %}
+      <div class="alert alert-info text-center mt-4 mb-0">
+        {{ message }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<footer class="text-center text-white mt-5 mb-3">
+  © 2025 Финансово-экономический колледж РИНХ | Все права защищены
+</footer>
+
+</body>
+</html>

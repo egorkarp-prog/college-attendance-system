@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 Статистика по кураторам | Финансово-экономический колледж РИНХ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(-45deg, #003366, #004c99, #0073e6, #003366);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      font-family: "Segoe UI", sans-serif;
+      color: #fff;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header img {
+      height: 50px;
+      transition: transform 0.3s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.05);
+    }
+
+    main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      width: 95%;
+      max-width: 1000px;
+      color: #fff;
+    }
+
+    .panel h2 {
+      color: #ffcc00;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead {
+      background-color: rgba(0, 51, 102, 0.7);
+    }
+
+    tbody tr:hover {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    .btn-back {
+      margin-top: 20px;
+      background-color: #ffffff;
+      color: #003366;
+      border: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+      background-color: #0073e6;
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="d-flex align-items-center gap-2">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="РИНХ">
+    <h5 class="m-0">Финансово-экономический колледж РИНХ</h5>
+  </div>
+  <a href="{{ url_for('auth.logout') }}" class="btn btn-light">🚪 Выйти</a>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>📊 Статистика по кураторам</h2>
+
+    {% if curator_data %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle text-white">
+        <thead>
+          <tr>
+            <th>Куратор</th>
+            <th>Количество групп</th>
+            <th>Количество студентов</th>
+            <th>Пропусков (всего)</th>
+            <th>Уважительных</th>
+            <th>Неуважительных</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in curator_data %}
+          <tr>
+            <td>{{ c.curator }}</td>
+            <td>{{ c.groups_count }}</td>
+            <td>{{ c.students_count }}</td>
+            <td>{{ c.total_absences }}</td>
+            <td class="text-success">{{ c.excused }}</td>
+            <td class="text-danger">{{ c.unexcused }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center bg-light text-dark border-0">
+      Данных о кураторах пока нет.
+    </div>
+    {% endif %}
+
+    <div class="text-center">
+      <a href="{{ url_for('dashboard.admin_dashboard') }}" class="btn btn-back px-4 py-2">
+        ⬅ Назад в панель администратора
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2025 Финансово-экономический колледж РИНХ | Все права защищены
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

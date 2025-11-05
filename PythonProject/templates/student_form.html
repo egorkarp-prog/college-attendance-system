@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% if action == 'add' %}
+            Добавить студента
+        {% else %}
+            Редактировать студента
+        {% endif %}
+        | Финансово-экономический колледж РИНХ
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(-45deg, #003366, #004c99, #0073e6, #003366);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            font-family: "Segoe UI", sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            width: 420px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #000;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+        }
+
+        h4 {
+            color: #003366;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #003366;
+            border: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #002b55;
+            transform: scale(1.03);
+        }
+
+        .btn-secondary {
+            background-color: #777;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #555;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .back-link a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h4>
+        {% if action == 'add' %}
+            Добавление студента
+        {% else %}
+            Редактирование студента
+        {% endif %}
+    </h4>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="full_name" class="form-label">ФИО</label>
+            <input type="text" class="form-control" id="full_name" name="full_name"
+                   value="{{ student.full_name if student else '' }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="group_id" class="form-label">Группа</label>
+            <select class="form-select" id="group_id" name="group_id">
+                <option value="">— без группы —</option>
+                {% for g in groups %}
+                    <option value="{{ g.id }}" {% if student and student.group_id == g.id %}selected{% endif %}>
+                        {{ g.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">
+                {% if action == 'add' %}Добавить{% else %}Сохранить{% endif %}
+            </button>
+            <a href="{{ url_for('dashboard.students') }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+
+    <div class="back-link">
+        <a href="{{ url_for('dashboard.students') }}">← Вернуться к списку студентов</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
